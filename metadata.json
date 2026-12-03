@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Career OS",
+  "description": "An AI-powered Career Operating System connecting student discovery, roadmaps, upskilling, portfolio showcase, opportunities, and AI career mentorship.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

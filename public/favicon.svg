@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="meridianBg" x1="8" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1221" />
+      <stop offset="55%" stop-color="#172554" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="meridianArc" x1="14" y1="50" x2="52" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#E0F2FE" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#meridianBg)" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#60A5FA" stroke-opacity="0.3" stroke-width="1.5" />
+  <circle cx="32" cy="32" r="20" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="4 3" />
+  <path d="M16 42C19.5 28.5 29.5 18 45.5 15.5" stroke="url(#meridianArc)" stroke-width="2.75" stroke-linecap="round" />
+  <path d="M21 44L33.5 22L44 37.5" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M33.5 22L38 14L46 18.5" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="45.5" cy="15.5" r="3.2" fill="#38BDF8" />
+  <circle cx="33.5" cy="22" r="2.6" fill="#FFFFFF" />
+</svg>
