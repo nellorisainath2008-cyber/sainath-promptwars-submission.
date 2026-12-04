@@ -488,7 +488,7 @@ export default function App() {
               type="button"
               onClick={() => handleSelectNav('overview')}
               className="whitespace-nowrap focus:outline-none"
-              aria-label="Meridian Career OS Home"
+              title="Meridian Career OS Home"
             >
               <MeridianLogo size="md" showText subtitle="Career OS" />
             </button>
@@ -609,11 +609,11 @@ export default function App() {
               whileTap={{ scale: 0.96 }}
               onClick={() => setNotificationsOpen(true)}
               className="relative inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/80 px-2.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 sm:px-3 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:bg-slate-800"
-              aria-label="Open Daily Challenges and Notifications"
               title="Daily Challenges & Notifications"
             >
               <Bell className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
               <span className="hidden md:inline">Alerts</span>
+              <span className="sr-only">Daily Challenges and Notifications</span>
               {unreadAlertsCount > 0 && (
                 <span className="rounded bg-blue-600 px-1.5 py-0.5 font-mono text-[10px] leading-none font-semibold text-white tabular-nums">
                   {unreadAlertsCount}

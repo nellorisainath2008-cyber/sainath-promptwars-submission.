@@ -63,6 +63,11 @@ type CatalogPayload = {
 let cachedCatalog: CatalogPayload | null = null;
 let catalogPromise: Promise<CatalogPayload> | null = null;
 
+export function resetCatalogCacheForTesting() {
+  cachedCatalog = null;
+  catalogPromise = null;
+}
+
 async function getCachedCatalog(): Promise<CatalogPayload> {
   if (cachedCatalog) return cachedCatalog;
   if (catalogPromise) return catalogPromise;
@@ -129,9 +134,9 @@ async function getCachedCatalog(): Promise<CatalogPayload> {
   }
 }
 
-async function startServer() {
+export async function createApp(options?: { serveFrontend?: boolean }) {
   const app = express();
-  const PORT = Number(process.env.PORT) || 3000;
+  const serveFrontend = options?.serveFrontend ?? true;
 
   app.use(express.json({ limit: '12mb' }));
 
@@ -1591,27 +1596,38 @@ async function startServer() {
   });
 
   // Vite middleware in development, static dist in production
-  if (process.env.NODE_ENV !== 'production') {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
+  if (serveFrontend) {
+    if (process.env.NODE_ENV !== 'production') {
+      const { createServer: createViteServer } = await import('vite');
+      const vite = await createViteServer({
+        server: { middlewareMode: true },
+        appType: 'spa',
+      });
+      app.use(vite.middlewares);
+    } else {
+      const distPath = path.resolve(__dirname, 'dist');
+      app.use(express.static(distPath));
+      app.get('*', (_req, res) => {
+        res.sendFile(path.join(distPath, 'index.html'));
+      });
+    }
   }
+
+  return app;
+}
+
+async function startServer() {
+  const app = await createApp({ serveFrontend: true });
+  const PORT = Number(process.env.PORT) || 3000;
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Meridian Career OS server listening on http://0.0.0.0:${PORT}`);
   });
 }
 
-startServer().catch((err) => {
-  console.error('Fatal server startup error:', err);
-  process.exit(1);
-});
+if (process.env.VITEST !== 'true') {
+  startServer().catch((err) => {
+    console.error('Fatal server startup error:', err);
+    process.exit(1);
+  });
+}
